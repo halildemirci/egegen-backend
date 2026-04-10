@@ -1,0 +1,76 @@
+services:
+  - type: web
+    name: egegen-api
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_NAME
+        value: Egegen API
+      - key: APP_LOCALE
+        value: tr
+      - key: APP_FALLBACK_LOCALE
+        value: tr
+      - key: APP_FAKER_LOCALE
+        value: tr_TR
+      - key: APP_TIMEZONE
+        value: Europe/Istanbul
+      - key: FRONTEND_URL
+        value: https://example-frontend.vercel.app
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: egegen-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: egegen-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: egegen-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: egegen-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: egegen-db
+          property: password
+      - key: DB_SSLMODE
+        value: require
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: SESSION_DRIVER
+        value: file
+      - key: FILESYSTEM_DISK
+        value: public
+      - key: ADMIN_NAME
+        value: Yonetici Kullanici
+      - key: ADMIN_EMAIL
+        value: admin@example.com
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: ADMIN_API_TOKEN_TTL_DAYS
+        value: 30
+
+databases:
+  - name: egegen-db
+    databaseName: egegen
+    user: egegen
+    plan: free
