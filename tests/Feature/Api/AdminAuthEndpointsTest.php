@@ -60,7 +60,7 @@ test('authenticated admin can fetch profile and logout', function () {
     $this->withToken($token)
         ->postJson('/api/v1/yonetim/cikis')
         ->assertSuccessful()
-        ->assertJsonPath('message', 'Cikis yapildi.');
+        ->assertJsonPath('message', 'Çıkış yapıldı.');
 
     $this->withToken($token)
         ->getJson('/api/v1/yonetim/ben')

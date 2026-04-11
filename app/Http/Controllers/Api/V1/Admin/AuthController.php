@@ -23,7 +23,7 @@ class AuthController extends Controller
 
         if ($user === null || ! Hash::check($request->input('password'), $user->password)) {
             return response()->json([
-                'message' => 'Yonetici giris bilgileri hatali.',
+                'message' => 'Yönetici giriş bilgileri hatalı.',
             ], 401);
         }
 
@@ -55,7 +55,7 @@ class AuthController extends Controller
         }
 
         return response()->json([
-            'message' => 'Cikis yapildi.',
+            'message' => 'Çıkış yapıldı.',
         ]);
     }
 

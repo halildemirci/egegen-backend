@@ -15,13 +15,13 @@ class AuthenticateApiToken
         $plainTextToken = $request->bearerToken();
 
         if (!filled($plainTextToken)) {
-            return response()->json(['message' => 'Kimlik dogrulamasi gerekli.'], 401);
+            return response()->json(['message' => 'Kimlik doğrulaması gerekli.'], 401);
         }
 
         $apiToken = ApiToken::query()->with('user')->where('token_hash', hash('sha256', $plainTextToken))->first();
 
         if ($apiToken === null || $apiToken->user?->is_admin !== true || $apiToken->isExpired()) {
-            return response()->json(['message' => 'Kimlik dogrulamasi gerekli.'], 401);
+            return response()->json(['message' => 'Kimlik doğrulaması gerekli.'], 401);
         }
 
         $apiToken->forceFill(['last_used_at' => now()])->saveQuietly();
