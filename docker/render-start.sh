@@ -9,7 +9,7 @@ fi
 
 mkdir -p storage/app/public storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 
-php artisan optimize:clear --no-interaction
+rm -f bootstrap/cache/*.php
 php artisan storage:link --no-interaction || true
 php artisan migrate --force --no-interaction
 php artisan db:seed --class=AdminUserSeeder --force --no-interaction
